@@ -1,4 +1,3 @@
-// src/app/models/livro.ts
 import { Autor } from './autor';
 import { Editora } from './editoras';
 
@@ -6,8 +5,8 @@ export interface Livro {
   id: number;
   titulo: string;
   subtitulo?: string;
-  autor: Autor;       // Django retorna objeto ou ID dependendo do serializer
-  editora: Editora;   // idem
+  autor: Autor;       
+  editora: Editora;   
   isbn?: string;
   descricao?: string;
   idioma?: string;

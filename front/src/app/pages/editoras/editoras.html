@@ -1,1 +1,32 @@
-<p>editoras works!</p>
+<section>
+      
+  <nav>
+    <h1>
+    Editoras
+  </h1>
+    <a routerLink="/">
+       ←
+    </a>
+  </nav>
+
+      @if (carregando()) {
+        <p>Carregando...</p>
+      } @else if (erro()) {
+        <p>{{ erro() }}</p>
+      } @else {
+        <ul>
+          @for (e of editoras(); track e.id) {
+            <li >
+              <strong >{{ e.editora }}</strong>
+              <p>CNPJ: {{ e.cnpj }}</p>
+              <p>Endereço: {{ e.endereco }}</p>
+              <p>Telefone: {{ e.telefone }}</p>
+              <p>Email: {{ e.email }}</p>
+              <p>Site: {{ e.site }}</p>
+            </li>
+          }
+        </ul>
+      }
+
+      
+    </section>

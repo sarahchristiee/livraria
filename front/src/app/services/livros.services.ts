@@ -10,7 +10,8 @@ export class LivrosService {
   private base = environment.apiBase;
 
   listar(): Observable<Livro[]> {
-    const url = `${this.base}/livros`;
+    const url = `${this.base}api/livros`;
     return this.http.get<Livro[]>(url);
-  }
+}
+
 }

@@ -1,6 +1,6 @@
 export interface Editora {
   id: number;
-  editora: string;   // nome da editora
+  editora: string;   
   cnpj: string;
   endereco: string;
   telefone: string;

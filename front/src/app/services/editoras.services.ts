@@ -10,7 +10,8 @@ export class EditorasService {
   private base = environment.apiBase;
 
   listar(): Observable<Editora[]> {
-    const url = `${this.base}/editoras`;
-    return this.http.get<Editora[]>(url);
-  }
+   const url = `${this.base}api/editoras`;
+   return this.http.get<Editora[]>(url);
+}
+
 }

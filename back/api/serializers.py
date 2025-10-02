@@ -12,6 +12,10 @@ class EditoraSerializers(serializers.ModelSerializer):
         fields = '__all__'
 
 class LivroSerializers(serializers.ModelSerializer):
+
+    autor = AutorSerializers(read_only=True)
+    editora = EditoraSerializers(read_only=True)
+
     class Meta:
         model = Livro
-        fields = '__all__'
+        fields = ['titulo', 'subtitulo', 'autor', 'editora', 'isbn', 'descricao', 'idioma', 'ano', 'paginas', 'preco', 'estoque', 'desconto', 'disponivel', 'dimensoes', 'peso']

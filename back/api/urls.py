@@ -8,9 +8,9 @@ from rest_framework_simplejwt.views import (
 
 urlpatterns = [
     # GET / POST
-    path('authors', visualizacao_autor),
-    path('editoras', EditorasView.as_view()),
-    path('livros', LivrosView.as_view()),
+    path('authors/', visualizacao_autor),
+    path('editoras/', EditorasView.as_view()),
+    path('livros/', LivrosView.as_view()),
     path('buscar/', AutoresView.as_view()),
     
     # UPDATE / DELETE

@@ -1,1 +1,37 @@
-<p>livros works!</p>
+<section>
+
+
+    <nav>
+    <h1>
+    Livros
+  </h1>
+    <a routerLink="/">
+       ←
+    </a>
+  </nav>
+
+    @if (carregando()) {
+      <p>Carregando...</p>
+    } @else if (erro()) {
+      <p>{{ erro() }}</p>
+    } @else {
+      <ul>
+        @for (l of livros(); track l.id) {
+          <li>
+            <strong><p>Livro: {{ l.titulo }}</p></strong>
+            @if (l.subtitulo) {
+              <p>Subtitulo: {{ l.subtitulo }}</p>
+            }
+            <p>Autor: {{ l.autor.nome }}</p>
+            <p>Editora: {{ l.editora.editora }}</p>
+            @if (l.ano) {
+              <span><p>Ano: ({{ l.ano }})</p></span>
+            }
+            <p>Idioma: {{ l.idioma }}</p>
+            <p>Preço: R$ {{ l.preco }}</p>
+          </li>
+        }
+      </ul>
+    }
+
+  </section>

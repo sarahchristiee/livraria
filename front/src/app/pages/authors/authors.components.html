@@ -1,1 +1,45 @@
-<p>authors.component works!</p>
+<section>
+ 
+
+  <nav>
+    <h1>
+    Autores
+  </h1>
+    <a routerLink="/">
+       ←
+    </a>
+  </nav>
+
+  @if (carregando()) {
+    <p>Carregando...</p>
+  } @else if (erro()) {
+    <p>{{ erro() }}</p>
+  } @else {
+    <ul>
+      @for (a of autores(); track a.id) {
+        <li>
+          <div>
+            <strong>
+              {{ a.nome }} {{ a.sobrenome }}
+            </strong>
+            @if (a.nacion) {
+              <em>• {{ a.nacion }}</em>
+            }
+            @if (a.data_nasc) {
+              <span>
+                ({{ a.data_nasc }})
+              </span>
+            }
+          </div>
+          @if (a.biogra) {
+            <p>
+              {{ a.biogra }}
+            </p>
+          }
+        </li>
+      }
+    </ul>
+  }
+
+  
+</section>
