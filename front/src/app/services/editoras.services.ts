@@ -4,14 +4,13 @@ import { Observable } from 'rxjs';
 import { Editora } from '../models/editoras';
 import { environment } from '../../environments/environments';
 
-@Injectable({ providedIn: 'root' })
+@Injectable({providedIn: 'root'})
 export class EditorasService {
-  private http = inject(HttpClient);
-  private base = environment.apiBase;
+  private http = inject(HttpClient)
+  private base = environment.apiBase
 
-  listar(): Observable<Editora[]> {
-   const url = `${this.base}api/editoras`;
-   return this.http.get<Editora[]>(url);
-}
-
+  listar(): Observable<Editora[]>{
+    const url = `${this.base}api/editoras`
+    return this.http.get<Editora[]>(url)
+  }
 }

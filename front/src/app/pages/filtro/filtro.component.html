@@ -1,0 +1,76 @@
+<section>
+  <h1>Filtros</h1>
+
+  <!-- FILTRO DE LIVROS -->
+  <h2>Filtro de Livros</h2>
+  <form (ngSubmit)="aplicarFiltroLivros()">
+    <div class="form-group">
+      <label for="idLivro">ID</label>
+      <input id="idLivro" name="id" [(ngModel)]="filtrosLivros.id" />
+    </div>
+
+    <div class="form-group">
+      <label for="tituloLivro">Título</label>
+      <input id="tituloLivro" name="titulo" [(ngModel)]="filtrosLivros.titulo" />
+    </div>
+
+    <div class="form-group">
+      <label for="autorLivro">Autor</label>
+      <input id="autorLivro" name="autor" [(ngModel)]="filtrosLivros.autor" />
+    </div>
+
+    <div class="btn-group">
+      <button type="submit" class="btn-primary">Aplicar filtro</button>
+      <button type="button" class="btn-secondary" (click)="limparFiltroLivros()">Limpar</button>
+    </div>
+  </form>
+
+  <!-- RESULTADOS DE LIVROS -->
+  <div class="resultados" *ngIf="carregandoLivros">🔄 Carregando livros...</div>
+  <div class="resultados" *ngIf="!carregandoLivros && resultadosLivros.length">
+    <h3>Resultados de Livros:</h3>
+    <ul>
+      <li *ngFor="let livro of resultadosLivros">
+        <strong>{{ livro.titulo }}</strong>
+        <span *ngIf="livro.autor"> — {{ livro.autor }}</span>
+        <small *ngIf="livro.id"> (ID: {{ livro.id }})</small>
+      </li>
+    </ul>
+  </div>
+  <div class="resultados" *ngIf="!carregandoLivros && !resultadosLivros.length && filtrosLivros.titulo">
+    Nenhum livro encontrado.
+  </div>
+
+  <div class="divisor"></div>
+
+  <!-- FILTRO DE AUTORES -->
+  <h2>Filtro de Autores</h2>
+  <form (ngSubmit)="aplicarFiltroAutores()">
+    <div class="form-group">
+      <label for="nomeAutor">Nome</label>
+      <input id="nomeAutor" name="nome" [(ngModel)]="filtrosAutores.nome" />
+    </div>
+
+    <div class="form-group">
+      <label for="nacionAutor">Nacionalidade</label>
+      <input id="nacionAutor" name="nacion" [(ngModel)]="filtrosAutores.nacion" />
+    </div>
+
+    <div class="btn-group">
+      <button type="submit" class="btn-primary">Aplicar filtro</button>
+      <button type="button" class="btn-secondary" (click)="limparFiltroAutores()">Limpar</button>
+    </div>
+  </form>
+
+  <!-- RESULTADOS DE AUTORES -->
+  <div class="resultados" *ngIf="carregandoAutores">🔄 Carregando autores...</div>
+  <div class="resultados" *ngIf="!carregandoAutores && resultadosAutores.length">
+    <h3>Resultados de Autores:</h3>
+    <ul>
+      <li *ngFor="let autor of resultadosAutores">
+        <strong>{{ autor.nome }}</strong>
+        <span *ngIf="autor.nacion"> — {{ autor.nacion }}</span>
+      </li>
+    </ul>
+  </div>
+  <div class="resultados" *ngIf*

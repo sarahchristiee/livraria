@@ -4,13 +4,13 @@ import { Observable } from 'rxjs';
 import { Autor } from '../models/autor';
 import { environment } from '../../environments/environments';
 
-@Injectable({ providedIn: 'root' })
+@Injectable({providedIn: 'root'})
 export class AutoresService {
-  private http = inject(HttpClient);
-  private base = environment.apiBase;
-  
+  private http = inject(HttpClient)
+  private base = environment.apiBase
+
   listar(): Observable<Autor[]>{
-    const url = `${this.base}api/authors`;
-    return this.http.get<Autor[]>(url);
+    const url = `${this.base}api/autores`
+    return this.http.get<Autor[]>(url)
   }
 }
